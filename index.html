@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex" />
+<title>doublesoul — Homepage Wireframe</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg-secondary: #f5f5f3;
+    --bg-tertiary: #efefed;
+    --text-primary: #1a1a18;
+    --text-secondary: #6b6b67;
+    --text-tertiary: #9e9e9a;
+    --border: rgba(0,0,0,0.12);
+    --border-md: rgba(0,0,0,0.22);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --nav-height: 56px;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-dark: #0F6E56;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .nav-logo {
+    width: 100px;
+    height: 13px;
+    background: var(--border-md);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: stretch;
+    height: var(--nav-height);
+  }
+
+  .nav-item { display: flex; align-items: stretch; }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 16px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .nav-link:hover, .nav-link.open {
+    color: var(--text-primary);
+    border-bottom-color: var(--text-primary);
+  }
+
+  .nav-link i { font-size: 13px; transition: transform 0.2s; }
+  .nav-link.open i { transform: rotate(180deg); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+
+  .nav-right i {
+    font-size: 19px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+
+  .nav-right i:hover { color: var(--text-primary); }
+
+  /* ── MEGA MENU ── */
+  .mega-wrapper {
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: var(--bg);
+    border-bottom: 0.5px solid var(--border);
+    display: none;
+    z-index: 99;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.07);
+  }
+
+  .mega-wrapper.visible { display: block; }
+
+  .mega-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr 1fr;
+    gap: 0;
+  }
+
+  .mega-col { padding: 0 28px 0 0; }
+  .mega-col + .mega-col { padding-left: 28px; border-left: 0.5px solid var(--border); }
+
+  .mega-col-title {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 12px;
+  }
+
+  .mega-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    cursor: pointer;
+    border-bottom: 0.5px solid transparent;
+    transition: border-color 0.1s;
+  }
+
+  .mega-link:hover { border-bottom-color: var(--border); }
+
+  .mega-thumb {
+    width: 36px;
+    height: 36px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    border: 0.5px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .mega-link-name { font-size: 13px; color: var(--text-primary); }
+  .mega-link-sub { font-size: 11px; color: var(--text-tertiary); margin-top: 1px; }
+
+  .mega-spacer { margin-top: 18px; }
+
+  .mega-badge {
+    font-size: 9px;
+    background: var(--bg-secondary);
+    color: var(--text-tertiary);
+    padding: 2px 6px;
+    border-radius: 99px;
+    border: 0.5px solid var(--border);
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .mega-feature {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 0.5px solid var(--border);
+  }
+
+  .mega-feature-img {
+    width: 100%;
+    height: 110px;
+    background: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .mega-feature-img i { font-size: 28px; color: var(--text-tertiary); }
+  .mega-feature-body { padding: 12px 14px; }
+
+  .mega-feature-tag {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    margin-bottom: 4px;
+  }
+
+  .mega-feature-title { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+  .mega-feature-sub { font-size: 11px; color: var(--text-secondary); line-height: 1.5; }
+
+  /* ── MOBILE NAV ── */
+  .mobile-nav {
+    display: none;
+    background: var(--bg);
+    border-bottom: 0.5px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: 52px;
+  }
+
+  .mobile-logo { width: 80px; height: 11px; background: var(--border-md); border-radius: 2px; }
+
+  .mobile-bar-right { display: flex; align-items: center; gap: 14px; }
+  .mobile-bar-right i { font-size: 20px; color: var(--text-secondary); cursor: pointer; }
+
+  .mobile-drawer {
+    position: fixed;
+    top: 52px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg);
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 200;
+    border-top: 0.5px solid var(--border);
+  }
+
+  .mobile-drawer.open { transform: translateX(0); }
+
+  .mob-section { border-bottom: 0.5px solid var(--border); }
+
+  .mob-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .mob-head span { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+  .mob-head i { font-size: 17px; color: var(--text-tertiary); transition: transform 0.2s; }
+  .mob-head.expanded i { transform: rotate(180deg); }
+
+  .mob-sub { display: none; padding: 0 16px 16px; }
+  .mob-sub.visible { display: block; }
+
+  .mob-sub-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin: 12px 0 6px;
+  }
+
+  .mob-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 0.5px solid var(--border);
+    cursor: pointer;
+  }
+
+  .mob-link:last-child { border-bottom: none; }
+
+  .mob-thumb {
+    width: 36px;
+    height: 36px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    border: 0.5px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .mob-link-text strong { display: block; font-size: 13px; font-weight: 500; color: var(--text-primary); }
+  .mob-link-text span { font-size: 11px; color: var(--text-tertiary); }
+
+  .mob-flat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 16px;
+    border-bottom: 0.5px solid var(--border);
+    cursor: pointer;
+  }
+
+  .mob-flat span { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+  .mob-flat i { font-size: 17px; color: var(--text-tertiary); }
+
+  .mob-utils { padding: 20px 16px; display: flex; flex-direction: column; gap: 14px; }
+  .mob-util { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
+  .mob-util i { font-size: 17px; }
+
+  /* ── HOMEPAGE ── */
+  .page { max-width: 1280px; margin: 0 auto; padding: 0 32px 80px; }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 72px 0 64px;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--teal-dark);
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-size: 42px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    max-width: 420px;
+  }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 28px; }
+
+  .pill {
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 99px;
+    border: 0.5px solid var(--border-md);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pill:hover { border-color: var(--text-primary); color: var(--text-primary); }
+  .pill.active { background: var(--text-primary); color: var(--bg); border-color: var(--text-primary); }
+
+  .btn-row { display: flex; gap: 10px; }
+
+  .btn-primary {
+    font-size: 13px;
+    padding: 11px 24px;
+    background: var(--text-primary);
+    color: var(--bg);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-secondary {
+    font-size: 13px;
+    padding: 11px 24px;
+    background: transparent;
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    border: 0.5px solid var(--border-md);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-secondary:hover { background: var(--bg-secondary); }
+
+  .hero-media {
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-lg);
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.5px solid var(--border);
+  }
+
+  .hero-media i { font-size: 48px; color: var(--text-tertiary); }
+
+  /* PRESS BAR */
+  .press-bar {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 20px 0;
+    border-bottom: 0.5px solid var(--border);
+    overflow-x: auto;
+  }
+
+  .press-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .press-logos { display: flex; gap: 28px; align-items: center; flex-shrink: 0; }
+
+  .press-logo {
+    width: 56px;
+    height: 14px;
+    background: var(--bg-tertiary);
+    border-radius: 2px;
+  }
+
+  /* SECTION */
+  .section { padding: 56px 0; border-bottom: 0.5px solid var(--border); }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+
+  .section-title { font-size: 22px; font-weight: 400; color: var(--text-primary); letter-spacing: -0.01em; }
+  .section-link { font-size: 12px; color: var(--text-tertiary); text-decoration: underline; cursor: pointer; }
+
+  /* STYLE SILOS */
+  .silo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+  .silo-card {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .silo-card:hover { border-color: var(--border-md); }
+
+  .silo-img {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .silo-img i { font-size: 28px; color: var(--text-tertiary); }
+
+  .silo-body { padding: 12px 14px; }
+  .silo-name { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+  .silo-sub { font-size: 12px; color: var(--text-tertiary); }
+
+  /* BUNDLE LANE */
+  .bundle-lane {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .bundle-lane-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+    margin-right: 4px;
+  }
+
+  .bundle-cards { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .bundle-card {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    min-width: 110px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .bundle-card:hover { border-color: var(--text-primary); }
+
+  .bundle-card-name { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+  .bundle-card-price { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+
+  .bundle-save {
+    font-size: 10px;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    padding: 2px 7px;
+    border-radius: 99px;
+    display: inline-block;
+    font-weight: 500;
+  }
+
+  /* PRODUCT GRID */
+  .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+  .product-card {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .product-card:hover { border-color: var(--border-md); }
+
+  .product-img {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .product-img i { font-size: 28px; color: var(--text-tertiary); }
+
+  .product-info { padding: 12px 14px; }
+  .product-name { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 3px; }
+  .product-price { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
+
+  .swatches { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+
+  .swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 0.5px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .swatch-more { font-size: 10px; color: var(--text-tertiary); }
+
+  /* SUSTAINABILITY STRIP */
+  .sustain-strip {
+    background: var(--text-primary);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin: 56px 0;
+  }
+
+  .sustain-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 10px;
+  }
+
+  .sustain-title {
+    font-size: 28px;
+    font-weight: 400;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .sustain-sub { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 20px; }
+
+  .btn-white {
+    display: inline-block;
+    font-size: 13px;
+    padding: 10px 20px;
+    background: #ffffff;
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+  }
+
+  .sustain-badges { display: flex; flex-direction: column; gap: 10px; }
+
+  .sustain-badge {
+    background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sustain-badge i { font-size: 20px; color: rgba(255,255,255,0.6); }
+
+  .sustain-badge-text strong { display: block; font-size: 13px; font-weight: 500; color: #ffffff; }
+  .sustain-badge-text span { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+  /* UGC */
+  .ugc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+  .ugc-card {
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-lg);
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.5px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ugc-card i { font-size: 24px; color: var(--text-tertiary); }
+
+  /* EMAIL */
+  .email-section {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border);
+    padding: 48px 40px;
+    text-align: center;
+    margin-top: 56px;
+  }
+
+  .email-title { font-size: 24px; font-weight: 400; color: var(--text-primary); margin-bottom: 8px; letter-spacing: -0.01em; }
+  .email-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 24px; }
+
+  .email-form { display: flex; gap: 8px; max-width: 400px; margin: 0 auto; }
+
+  .email-input {
+    flex: 1;
+    padding: 10px 14px;
+    font-size: 13px;
+    border: 0.5px solid var(--border-md);
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    outline: none;
+  }
+
+  .email-input:focus { border-color: var(--text-primary); }
+
+  .email-btn {
+    font-size: 13px;
+    padding: 10px 20px;
+    background: var(--text-primary);
+    color: var(--bg);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    white-space: nowrap;
+    border: none;
+  }
+
+  .email-offer {
+    font-size: 11px;
+    color: var(--teal-dark);
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 40px 32px;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-logo { width: 80px; height: 12px; background: var(--border-md); border-radius: 2px; margin-bottom: 12px; }
+  .footer-tagline { font-size: 12px; color: var(--text-tertiary); line-height: 1.6; max-width: 220px; }
+
+  .footer-col-title {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 12px;
+  }
+
+  .footer-link { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; cursor: pointer; }
+  .footer-link:hover { color: var(--text-primary); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .nav { display: none; }
+    .mobile-nav { display: block; }
+    .page { padding: 0 16px 60px; }
+    .hero { grid-template-columns: 1fr; padding: 40px 0 32px; }
+    .hero-title { font-size: 28px; }
+    .hero-media { display: none; }
+    .silo-grid { grid-template-columns: repeat(2, 1fr); }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .ugc-grid { grid-template-columns: repeat(2, 1fr); }
+    .sustain-strip { grid-template-columns: 1fr; padding: 28px; }
+    .email-section { padding: 32px 20px; }
+    footer { grid-template-columns: 1fr 1fr; gap: 28px; padding: 32px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- DESKTOP NAV -->
+<nav class="nav" id="desktopNav">
+  <div class="nav-inner">
+    <div class="nav-logo"></div>
+    <div class="nav-links">
+      <div class="nav-item">
+        <div class="nav-link" id="socksToggle" onclick="toggleMega()">
+          Socks <i class="ti ti-chevron-down"></i>
+        </div>
+      </div>
+      <div class="nav-item"><div class="nav-link">Sustainability</div></div>
+      <div class="nav-item"><div class="nav-link">Press</div></div>
+    </div>
+    <div class="nav-right">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <i class="ti ti-shopping-cart" aria-hidden="true"></i>
+    </div>
+  </div>
+
+  <div class="mega-wrapper" id="megaMenu">
+    <div class="mega-inner">
+      <div class="mega-col">
+        <div class="mega-col-title">Shop by style</div>
+        <div class="mega-link"><div class="mega-thumb"></div><div><div class="mega-link-name">Low</div><div class="mega-link-sub">No-show to ankle</div></div></div>
+        <div class="mega-link"><div class="mega-thumb"></div><div><div class="mega-link-name">Quarter</div><div class="mega-link-sub">Classic everyday height</div></div></div>
+        <div class="mega-link"><div class="mega-thumb"></div><div><div class="mega-link-name">High</div><div class="mega-link-sub">Crew and knee-high</div></div></div>
+        <div class="mega-spacer">
+          <div class="mega-col-title">For little ones</div>
+          <div class="mega-link"><div class="mega-thumb"></div><div><div class="mega-link-name">Baby + Kids</div><div class="mega-link-sub">Newborn to size 5</div></div></div>
+        </div>
+      </div>
+      <div class="mega-col">
+        <div class="mega-col-title">Shop by pack</div>
+        <div class="mega-link"><div><div class="mega-link-name">3-pack</div><div class="mega-link-sub">$39 · save 10%</div></div></div>
+        <div class="mega-link"><div><div class="mega-link-name">6-pack</div><div class="mega-link-sub">$72 · save 15%</div></div></div>
+        <div class="mega-link"><div><div class="mega-link-name">Mix your own</div><div class="mega-link-sub">Pick styles and colors</div></div></div>
+      </div>
+      <div class="mega-col">
+        <div class="mega-col-title">Collections</div>
+        <div class="mega-link"><div class="mega-link-name">Best sellers</div></div>
+        <div class="mega-link"><div class="mega-link-name">New arrivals</div></div>
+        <div class="mega-link"><div><div class="mega-link-name">Collabs <span class="mega-badge">Limited</span></div></div></div>
+        <div class="mega-link"><div class="mega-link-name">Sale</div></div>
+      </div>
+      <div class="mega-col">
+        <div class="mega-col-title">Featured</div>
+        <div class="mega-feature">
+          <div class="mega-feature-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+          <div class="mega-feature-body">
+            <div class="mega-feature-tag">New fabric</div>
+            <div class="mega-feature-title">Butter whip</div>
+            <div class="mega-feature-sub">Our softest material yet. Now in 12 colors.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav">
+  <div class="mobile-bar">
+    <div class="mobile-logo"></div>
+    <div class="mobile-bar-right">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <i class="ti ti-shopping-cart" aria-hidden="true"></i>
+      <i class="ti ti-menu-2" id="hamburger" onclick="toggleDrawer()" aria-label="Open menu"></i>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mob-section">
+      <div class="mob-head" id="socksHead" onclick="toggleSub()">
+        <span>Socks</span><i class="ti ti-chevron-down"></i>
+      </div>
+      <div class="mob-sub" id="socksSub">
+        <div class="mob-sub-label">Shop by style</div>
+        <div class="mob-link"><div class="mob-thumb"></div><div class="mob-link-text"><strong>Low</strong><span>No-show to ankle</span></div></div>
+        <div class="mob-link"><div class="mob-thumb"></div><div class="mob-link-text"><strong>Quarter</strong><span>Classic everyday</span></div></div>
+        <div class="mob-link"><div class="mob-thumb"></div><div class="mob-link-text"><strong>High</strong><span>Crew and knee-high</span></div></div>
+        <div class="mob-link"><div class="mob-thumb"></div><div class="mob-link-text"><strong>Baby + Kids</strong><span>Newborn to size 5</span></div></div>
+        <div class="mob-sub-label">Packs</div>
+        <div class="mob-link"><div class="mob-link-text"><strong>3-pack</strong><span>$39 · save 10%</span></div></div>
+        <div class="mob-link"><div class="mob-link-text"><strong>6-pack</strong><span>$72 · save 15%</span></div></div>
+        <div class="mob-link"><div class="mob-link-text"><strong>Mix your own</strong><span>Pick styles and colors</span></div></div>
+        <div class="mob-sub-label">Collections</div>
+        <div class="mob-link"><div class="mob-link-text"><strong>Best sellers</strong></div></div>
+        <div class="mob-link"><div class="mob-link-text"><strong>New arrivals</strong></div></div>
+        <div class="mob-link"><div class="mob-link-text"><strong>Collabs</strong><span>Limited drops</span></div></div>
+      </div>
+    </div>
+    <div class="mob-flat"><span>Sustainability</span><i class="ti ti-arrow-right"></i></div>
+    <div class="mob-flat"><span>Press</span><i class="ti ti-arrow-right"></i></div>
+    <div class="mob-utils">
+      <div class="mob-util"><i class="ti ti-user" aria-hidden="true"></i>Account</div>
+      <div class="mob-util"><i class="ti ti-truck-delivery" aria-hidden="true"></i>Track order</div>
+      <div class="mob-util"><i class="ti ti-mail" aria-hidden="true"></i>Contact</div>
+    </div>
+  </div>
+</nav>
+
+<!-- HOMEPAGE -->
+<div class="page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">GRS certified · OEKO-TEX dyes</div>
+      <h1 class="hero-title">Socks that feel like nothing else</h1>
+      <p class="hero-sub">Built for comfort. Made from recycled materials. Designed to outlast everything in your drawer.</p>
+      <div class="pill-row">
+        <div class="pill active">All styles</div>
+        <div class="pill">Low</div>
+        <div class="pill">Quarter</div>
+        <div class="pill">High</div>
+        <div class="pill">Baby + Kids</div>
+      </div>
+      <div class="btn-row">
+        <div class="btn-primary">Shop now</div>
+        <div class="btn-secondary">Build a pack</div>
+      </div>
+    </div>
+    <div class="hero-media"><i class="ti ti-photo" aria-hidden="true"></i></div>
+  </section>
+
+  <!-- PRESS BAR -->
+  <div class="press-bar">
+    <div class="press-label">As seen in</div>
+    <div class="press-logos">
+      <div class="press-logo"></div>
+      <div class="press-logo"></div>
+      <div class="press-logo"></div>
+      <div class="press-logo"></div>
+      <div class="press-logo"></div>
+    </div>
+  </div>
+
+  <!-- SHOP BY STYLE -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title">Shop by style</div>
+    </div>
+    <div class="silo-grid">
+      <div class="silo-card">
+        <div class="silo-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+        <div class="silo-body"><div class="silo-name">Low</div><div class="silo-sub">No-show to ankle</div></div>
+      </div>
+      <div class="silo-card">
+        <div class="silo-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+        <div class="silo-body"><div class="silo-name">Quarter</div><div class="silo-sub">Classic everyday</div></div>
+      </div>
+      <div class="silo-card">
+        <div class="silo-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+        <div class="silo-body"><div class="silo-name">High</div><div class="silo-sub">Crew and knee-high</div></div>
+      </div>
+      <div class="silo-card">
+        <div class="silo-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+        <div class="silo-body"><div class="silo-name">Baby + Kids</div><div class="silo-sub">Newborn to size 5</div></div>
+      </div>
+    </div>
+    <div class="bundle-lane">
+      <div class="bundle-lane-label">Build a pack</div>
+      <div class="bundle-cards">
+        <div class="bundle-card">
+          <div class="bundle-card-name">3-pack</div>
+          <div class="bundle-card-price">$39</div>
+          <div class="bundle-save">Save 10%</div>
+        </div>
+        <div class="bundle-card">
+          <div class="bundle-card-name">6-pack</div>
+          <div class="bundle-card-price">$72</div>
+          <div class="bundle-save">Save 15%</div>
+        </div>
+        <div class="bundle-card">
+          <div class="bundle-card-name">Mix your own</div>
+          <div class="bundle-card-price">Custom</div>
+          <div class="bundle-save">Free shipping</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-title">Best sellers</div>
+      <div class="section-link">View all</div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+        <div class="product-info">
+          <div class="product-name">Butter Low</div>
+          <div class="product-price">$14</div>
+          <div class="swatches">
+            <div class="swatch" style="background:#E8D5C4;"></div>
+            <div class="swatch" style="background:#A8B5C2;"></div>
+            <div class="swatch" style="background:#8B9E88;"></div>
+            <div class="swatch" style="background:#2C2C2A;"></div>
+            <div class="swatch" style="background:#D4A5A5;"></div>
+            <div class="swatch-more">+8</div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+        <div class="product-info">
+          <div class="product-name">Ribbed Quarter</div>
+          <div class="product-price">$14</div>
+          <div class="swatches">
+            <div class="swatch" style="background:#A5B4D4;"></div>
+            <div class="swatch" style="background:#D4C5A5;"></div>
+            <div class="swatch" style="background:#A5D4B4;"></div>
+            <div class="swatch" style="background:#C4A5D4;"></div>
+            <div class="swatch-more">+6</div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+        <div class="product-info">
+          <div class="product-name">Terry High</div>
+          <div class="product-price">$16</div>
+          <div class="swatches">
+            <div class="swatch" style="background:#F0E6D3;"></div>
+            <div class="swatch" style="background:#D3E6F0;"></div>
+            <div class="swatch" style="background:#2C2C2A;"></div>
+            <div class="swatch-more">+4</div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"><i class="ti ti-photo" aria-hidden="true"></i></div>
+        <div class="product-info">
+          <div class="product-name">Butter Quarter</div>
+          <div class="product-price">$14</div>
+          <div class="swatches">
+            <div class="swatch" style="background:#E8D5C4;"></div>
+            <div class="swatch" style="background:#5D8FA8;"></div>
+            <div class="swatch" style="background:#8B9E88;"></div>
+            <div class="swatch-more">+10</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUSTAINABILITY -->
+  <div class="sustain-strip">
+    <div>
+      <div class="sustain-eyebrow">Our commitment</div>
+      <div class="sustain-title">Made better, from the ground up</div>
+      <div class="sustain-sub">Every pair is crafted from GRS-certified recycled fibers, dyed without harmful chemicals, and built to last longer than anything else in your drawer.</div>
+      <div class="btn-white">Our story</div>
+    </div>
+    <div class="sustain-badges">
+      <div class="sustain-badge">
+        <i class="ti ti-recycle" aria-hidden="true"></i>
+        <div class="sustain-badge-text"><strong>GRS certified</strong><span>Globally recognized recycled standard</span></div>
+      </div>
+      <div class="sustain-badge">
+        <i class="ti ti-leaf" aria-hidden="true"></i>
+        <div class="sustain-badge-text"><strong>OEKO-TEX dyes</strong><span>No harmful chemicals, ever</span></div>
+      </div>
+      <div class="sustain-badge">
+        <i class="ti ti-heart" aria-hidden="true"></i>
+        <div class="sustain-badge-text"><strong>Built to last</strong><span>Reinforced heel and toe on every pair</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UGC -->
+  <section class="section" style="border-bottom:none;">
+    <div class="section-head">
+      <div class="section-title">Styled by you</div>
+      <div class="section-link">View all</div>
+    </div>
+    <div class="ugc-grid">
+      <div class="ugc-card"><i class="ti ti-photo" aria-hidden="true"></i></div>
+      <div class="ugc-card"><i class="ti ti-photo" aria-hidden="true"></i></div>
+      <div class="ugc-card"><i class="ti ti-photo" aria-hidden="true"></i></div>
+      <div class="ugc-card"><i class="ti ti-photo" aria-hidden="true"></i></div>
+    </div>
+  </section>
+
+  <!-- EMAIL -->
+  <div class="email-section">
+    <div class="email-title">Get 10% off your first order</div>
+    <div class="email-sub">New drops, restocks, and early access. No fluff.</div>
+    <div class="email-form">
+      <input class="email-input" type="email" placeholder="your@email.com">
+      <button class="email-btn">Join</button>
+    </div>
+    <div class="email-offer">10% off applied automatically at checkout</div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo"></div>
+    <div class="footer-tagline">The world's most comfortable sock. Seriously.</div>
+  </div>
+  <div>
+    <div class="footer-col-title">Shop</div>
+    <div class="footer-link">Low</div>
+    <div class="footer-link">Quarter</div>
+    <div class="footer-link">High</div>
+    <div class="footer-link">Baby + Kids</div>
+    <div class="footer-link">Bundles</div>
+  </div>
+  <div>
+    <div class="footer-col-title">Brand</div>
+    <div class="footer-link">Our story</div>
+    <div class="footer-link">Sustainability</div>
+    <div class="footer-link">Press</div>
+    <div class="footer-link">Collabs</div>
+  </div>
+  <div>
+    <div class="footer-col-title">Help</div>
+    <div class="footer-link">FAQ</div>
+    <div class="footer-link">Size guide</div>
+    <div class="footer-link">Track order</div>
+    <div class="footer-link">Contact</div>
+  </div>
+</footer>
+
+<script>
+  let megaOpen = false;
+
+  function toggleMega() {
+    megaOpen = !megaOpen;
+    document.getElementById('megaMenu').classList.toggle('visible', megaOpen);
+    document.getElementById('socksToggle').classList.toggle('open', megaOpen);
+  }
+
+  document.addEventListener('click', function(e) {
+    if (megaOpen && !document.getElementById('desktopNav').contains(e.target)) {
+      megaOpen = false;
+      document.getElementById('megaMenu').classList.remove('visible');
+      document.getElementById('socksToggle').classList.remove('open');
+    }
+  });
+
+  let drawerOpen = false;
+
+  function toggleDrawer() {
+    drawerOpen = !drawerOpen;
+    document.getElementById('mobileDrawer').classList.toggle('open', drawerOpen);
+    document.getElementById('hamburger').className = drawerOpen ? 'ti ti-x' : 'ti ti-menu-2';
+  }
+
+  let subOpen = false;
+
+  function toggleSub() {
+    subOpen = !subOpen;
+    document.getElementById('socksSub').classList.toggle('visible', subOpen);
+    document.getElementById('socksHead').classList.toggle('expanded', subOpen);
+  }
+</script>
+
+</body>
+</html>
